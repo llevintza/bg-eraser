@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "tsc -p tsconfig.json --noEmit",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --import tsx --test lib/**/*.test.ts"
+    "test": "node --import tsx --test $(find lib -type f -name '*.test.ts')"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",

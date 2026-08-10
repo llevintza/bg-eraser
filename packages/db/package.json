@@ -18,7 +18,7 @@
     "push": "prisma db push",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "node --import tsx --test src/**/*.test.ts"
+    "test": "node --import tsx --test $(find src -type f -name '*.test.ts')"
   },
   "dependencies": {
     "@bg-eraser/shared": "workspace:*",
