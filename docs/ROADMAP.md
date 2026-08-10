@@ -37,8 +37,8 @@ flowchart LR
 - [x] Seed broker catalog (≥10) with email/form/manual mix
 - [x] Worker codepaths + CDK stacks
 - [x] Living docs: VISION, FEATURES, ROADMAP, ASSESSMENT
-- [ ] Public GitHub repository `bg-eraser`
-- [ ] Initial commit on `main` with CI green
+- [x] Public GitHub repository `bg-eraser`
+- [ ] CI green on `main` (enable `.github/workflows/ci.yml` after `gh auth refresh -s workflow`)
 
 ### Exit criteria (evaluation)
 
@@ -49,7 +49,7 @@ flowchart LR
 | E0.3 | Docs hub complete | README links to `docs/`; FEATURES has statuses |
 | E0.4 | Tests pass locally | `pnpm test && pnpm typecheck && pnpm build` |
 
-**Status:** In progress at publication (code complete; repo + CI pending).
+**Status:** Public repo live at https://github.com/llevintza/bg-eraser. Phase 0 exit pending CI enablement (`docs/examples/github-ci.yml` is the workflow source until the GitHub token has `workflow` scope).
 
 ---
 
@@ -146,7 +146,7 @@ flowchart LR
 
 ## Near-term priority (next 2–4 weeks)
 
-1. Finish Phase 0 (public repo + green CI).
+1. Finish Phase 0: restore `.github/workflows/ci.yml` from `docs/examples/github-ci.yml` once the GitHub CLI token includes the `workflow` scope (`gh auth refresh -h github.com -s repo,workflow`).
 2. Start Phase 1: mock banner + secrets wiring + event timeline.
 3. Schedule first Phase 2 eval session (small broker set, fake PII only).
 
@@ -155,3 +155,4 @@ flowchart LR
 | Date | Change |
 |------|--------|
 | 2026-08-10 | Initial roadmap created with Phases 0–4 and evaluation gates. |
+| 2026-08-10 | Public repo published; CI temporarily mirrored under `docs/examples/` pending `workflow` token scope. |

@@ -67,3 +67,4 @@ Record results as a short note under **Assessment history** below.
 | Date | Note |
 |------|------|
 | 2026-08-10 | Initial assessment at public-repo creation. Phase 0 scaffold complete; live evaluation pending. |
+| 2026-08-10 | Published https://github.com/llevintza/bg-eraser (public). CI workflow enablement blocked on GitHub OAuth `workflow` scope; workflow text lives in `docs/examples/github-ci.yml`. |
