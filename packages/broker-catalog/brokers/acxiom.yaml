@@ -1,0 +1,14 @@
+slug: acxiom
+name: Acxiom
+category: data_broker
+method: email
+enabled: true
+needsManual: false
+privacyEmail: consumerprivacy@acxiom.com
+optOutUrl: https://www.acxiom.com/optout/
+privacyPolicyUrl: https://www.acxiom.com/privacy/
+recurrenceDays: 90
+notes: "Major marketing data broker; email privacy requests."
+jurisdictionHints:
+  - CCPA
+  - GDPR

@@ -1,0 +1,13 @@
+slug: peoplefinder
+name: PeopleFinder
+category: people_search
+method: email
+enabled: true
+needsManual: false
+privacyEmail: privacy@peoplefinder.com
+optOutUrl: https://www.peoplefinder.com/optout.php
+privacyPolicyUrl: https://www.peoplefinder.com/about/privacy
+recurrenceDays: 60
+notes: "Email-based CCPA deletion / opt-out request."
+jurisdictionHints:
+  - CCPA

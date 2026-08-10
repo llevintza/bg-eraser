@@ -1,0 +1,13 @@
+slug: truepeoplesearch
+name: TruePeopleSearch
+category: people_search
+method: form
+enabled: true
+needsManual: true
+optOutUrl: https://www.truepeoplesearch.com/removal
+privacyPolicyUrl: https://www.truepeoplesearch.com/privacy
+formSteps: []
+recurrenceDays: 45
+notes: "CAPTCHA-heavy; needs_manual in MVP. Provide deep link for operator."
+jurisdictionHints:
+  - CCPA

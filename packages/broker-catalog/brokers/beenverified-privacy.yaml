@@ -1,0 +1,14 @@
+slug: beenverified-privacy
+name: BeenVerified Privacy Desk
+category: data_broker
+method: email
+enabled: true
+needsManual: false
+privacyEmail: privacy@beenverified.com
+optOutUrl: https://www.beenverified.com/app/optout/search
+privacyPolicyUrl: https://www.beenverified.com/faq/privacy/
+recurrenceDays: 90
+notes: "Parallel email request to privacy desk in addition to form opt-out."
+jurisdictionHints:
+  - CCPA
+  - GDPR

@@ -1,0 +1,54 @@
+{
+  "name": "@bg-eraser/workers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./email": {
+      "types": "./dist/email-handler.d.ts",
+      "import": "./dist/email-handler.js"
+    },
+    "./form": {
+      "types": "./dist/form-handler.d.ts",
+      "import": "./dist/form-handler.js"
+    },
+    "./recurrence": {
+      "types": "./dist/recurrence-handler.d.ts",
+      "import": "./dist/recurrence-handler.js"
+    },
+    "./inbound-mail": {
+      "types": "./dist/inbound-mail-handler.d.ts",
+      "import": "./dist/inbound-mail-handler.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test src/**/*.test.ts",
+    "dev:email": "tsx src/local-email.ts",
+    "dev:form": "tsx src/local-form.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-ecs": "^3.712.0",
+    "@aws-sdk/client-s3": "^3.712.0",
+    "@aws-sdk/client-ses": "^3.712.0",
+    "@aws-sdk/client-sqs": "^3.712.0",
+    "@bg-eraser/broker-catalog": "workspace:*",
+    "@bg-eraser/db": "workspace:*",
+    "@bg-eraser/shared": "workspace:*",
+    "playwright": "^1.49.1"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.146",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

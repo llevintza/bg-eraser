@@ -1,0 +1,14 @@
+slug: epsilon
+name: Epsilon
+category: marketing
+method: email
+enabled: true
+needsManual: false
+privacyEmail: privacy@epsilon.com
+optOutUrl: https://legal.epsilon.com/us/privacy-policy
+privacyPolicyUrl: https://legal.epsilon.com/us/privacy-policy
+recurrenceDays: 90
+notes: "Marketing data cooperative privacy request."
+jurisdictionHints:
+  - CCPA
+  - GDPR

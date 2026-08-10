@@ -1,0 +1,26 @@
+slug: beenverified
+name: BeenVerified
+category: people_search
+method: form
+enabled: true
+needsManual: false
+optOutUrl: https://www.beenverified.com/app/optout/search
+privacyPolicyUrl: https://www.beenverified.com/faq/privacy/
+formSteps:
+  - action: goto
+    url: https://www.beenverified.com/app/optout/search
+  - action: fill
+    selector: 'input[name="firstName"], #firstName'
+    value: "{{subject.firstName}}"
+  - action: fill
+    selector: 'input[name="lastName"], #lastName'
+    value: "{{subject.lastName}}"
+  - action: click
+    selector: 'button[type="submit"], input[type="submit"]'
+success:
+  type: text_includes
+  value: "opt"
+recurrenceDays: 60
+notes: "Search-then-opt-out flow; may require selecting a matching record."
+jurisdictionHints:
+  - CCPA

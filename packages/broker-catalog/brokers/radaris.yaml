@@ -1,0 +1,16 @@
+slug: radaris
+name: Radaris
+category: people_search
+method: form
+enabled: true
+needsManual: true
+optOutUrl: https://radaris.com/control/privacy
+privacyPolicyUrl: https://radaris.com/page/privacy
+formSteps: []
+success:
+  type: text_includes
+  value: "removed"
+recurrenceDays: 60
+notes: "Often requires CAPTCHA and multi-step confirmation; marked needs_manual for MVP."
+jurisdictionHints:
+  - CCPA

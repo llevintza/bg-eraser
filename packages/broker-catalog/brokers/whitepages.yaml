@@ -1,0 +1,29 @@
+slug: whitepages
+name: Whitepages
+category: people_search
+method: form
+enabled: true
+needsManual: false
+optOutUrl: https://www.whitepages.com/suppression-requests
+privacyPolicyUrl: https://www.whitepages.com/data-policy
+formSteps:
+  - action: goto
+    url: https://www.whitepages.com/suppression-requests
+  - action: fill
+    selector: 'input[name="email"], input[type="email"]'
+    value: "{{subject.email}}"
+  - action: fill
+    selector: 'input[name="first_name"], #first_name'
+    value: "{{subject.firstName}}"
+  - action: fill
+    selector: 'input[name="last_name"], #last_name'
+    value: "{{subject.lastName}}"
+  - action: click
+    selector: 'button[type="submit"], input[type="submit"]'
+success:
+  type: text_includes
+  value: "request"
+recurrenceDays: 60
+notes: "Whitepages suppression request flow."
+jurisdictionHints:
+  - CCPA

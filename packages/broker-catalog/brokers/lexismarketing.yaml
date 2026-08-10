@@ -1,0 +1,14 @@
+slug: lexismarketing
+name: LexisNexis Risk / Marketing Opt-Out
+category: data_broker
+method: email
+enabled: true
+needsManual: false
+privacyEmail: privacy@lexisnexisrisk.com
+optOutUrl: https://optout.lexisnexis.com/
+privacyPolicyUrl: https://www.lexisnexis.com/en-us/privacy/privacy-policy.page
+recurrenceDays: 90
+notes: "Email privacy request; website also has form opt-outs that may need manual follow-up."
+jurisdictionHints:
+  - CCPA
+  - GDPR

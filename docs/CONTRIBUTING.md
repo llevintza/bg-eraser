@@ -1,0 +1,52 @@
+# Contributing
+
+Thanks for helping with BG Eraser. This project treats **documentation as a living product artifact**.
+
+## Ground rules
+
+1. Prefer small PRs with a clear FEATURES.md / ROADMAP.md impact.
+2. Do not commit secrets, `.env`, or real personal data (use `Jane Q. Public` fixtures).
+3. Do not claim broker removal success without an eval note under `docs/evals/`.
+4. CAPTCHA bypass services and residential proxy “farms” are out of scope (`wontfix`).
+
+## Development setup
+
+See the root [README.md](../README.md) quick start and [DEPLOY.md](DEPLOY.md) for AWS.
+
+```bash
+pnpm install
+pnpm test
+pnpm typecheck
+pnpm build
+```
+
+## Changing the product
+
+| If you change… | Also update… |
+|----------------|--------------|
+| User-visible behavior | `docs/FEATURES.md` status/notes |
+| Phase goals or sequencing | `docs/ROADMAP.md` |
+| Public claims / maturity | `docs/PRODUCT_ASSESSMENT.md` |
+| System boundaries / deploy topology | `docs/ARCHITECTURE.md` and/or `docs/DEPLOY.md` |
+| Broker YAML shape | `docs/ADDING_BROKERS.md` + catalog tests |
+| Security posture | `SECURITY.md` and planned `docs/THREAT_MODEL.md` |
+
+## Adding a broker
+
+Follow [ADDING_BROKERS.md](ADDING_BROKERS.md). Include:
+
+- catalog unit test still green
+- `needsManual: true` if CAPTCHA/anti-bot is expected
+- smoke notes in the PR description
+
+## Evaluations
+
+Phase 2+ live tests belong in `docs/evals/YYYY-MM-DD.md` using fake identities only. Link the eval from FEATURES when promoting a path to `shipped`.
+
+## Commit style
+
+Use concise, imperative subjects (e.g. `Add inbound mail correlation fixture`). Prefer `docs:` prefix for documentation-only changes.
+
+## License
+
+By contributing, you agree your contributions are licensed under the MIT License.
