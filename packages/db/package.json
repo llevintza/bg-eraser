@@ -16,8 +16,8 @@
     "generate": "prisma generate",
     "migrate": "prisma migrate dev",
     "push": "prisma db push",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
+    "lint": "prisma generate && tsc -p tsconfig.json --noEmit",
     "test": "node --import tsx --test $(find src -type f -name '*.test.ts')"
   },
   "dependencies": {
