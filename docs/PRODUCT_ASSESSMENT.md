@@ -69,3 +69,4 @@ Record results as a short note under **Assessment history** below.
 | 2026-08-10 | Initial assessment at public-repo creation. Phase 0 scaffold complete; live evaluation pending. |
 | 2026-08-10 | Published https://github.com/llevintza/bg-eraser (public). CI workflow enablement blocked on GitHub OAuth `workflow` scope; workflow text lives in `docs/examples/github-ci.yml`. |
 | 2026-08-10 | Restored `.github/workflows/ci.yml`, grouped Dependabot, added `AGENTS.md`. Await first green Actions run to close Phase 0 E0.2. |
+| 2026-08-10 | Phase 0 complete: CI green on `main`, required status check `build`, agent docs live. |

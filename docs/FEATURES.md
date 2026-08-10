@@ -66,7 +66,7 @@ Update this file when status changes. Link PRs in the Notes column when helpful.
 | F5.2 | AWS CDK full stack | `partial` | `cdk synth` succeeds; deploy guide accurate | Placeholders remain |
 | F5.3 | Secrets Manager / KMS wiring | `planned` | No plaintext secrets in task defs | — |
 | F5.4 | One-click / scripted bootstrap | `planned` | Documented script creates secrets + migrates | — |
-| F5.5 | Public CI green on `main` | `partial` | GitHub Actions passes on public repo | Workflow at `.github/workflows/ci.yml`; promote to `shipped` after first green run + required check |
+| F5.5 | Public CI green on `main` | `shipped` | GitHub Actions passes on public repo | `.github/workflows/ci.yml`; `build` required on `main` |
 | F5.6 | Threat model + security basics | `planned` | SECURITY.md + threat model doc reviewed | — |
 
 ## 6. Explicit non-features
