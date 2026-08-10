@@ -1,0 +1,16 @@
+---
+description: Dependency updates must be bundled layers delivered as GitHub stacked PRs
+alwaysApply: true
+---
+
+# Stacked dependency PRs
+
+When working on Dependabot PRs, `pnpm-lock.yaml` / package upgrades, or major bumps (Next, Prisma, TypeScript, Zod, etc.):
+
+1. Read and follow the project skill [`.cursor/skills/stacked-dependency-prs/SKILL.md`](../skills/stacked-dependency-prs/SKILL.md).
+2. Do **not** leave multiple dependency PRs all targeting `main` (lockfile rebase wars).
+3. Deliver related upgrades as a **linear stack** with `gh stack` (bottom = safest layer).
+4. Fix the lockfile with `pnpm install --no-frozen-lockfile` on **each** stack layer after rebase.
+5. Merge bottom-up only when CI `build` is green.
+
+Also see root `AGENTS.md` (Dependency upgrades and stacked PRs).

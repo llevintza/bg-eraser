@@ -31,11 +31,14 @@ Exceptions: Dependabot **minor/patch** grouped updates (still require green CI);
 
 Do **not** open multiple major dependency PRs all targeting `main` (lockfile conflicts force manual rebases after every merge).
 
+**Follow the skill:** [`.cursor/skills/stacked-dependency-prs/SKILL.md`](.cursor/skills/stacked-dependency-prs/SKILL.md) (Cursor rule: `.cursor/rules/stacked-dependency-prs.mdc`). Personal/global copy may live at `~/.cursor/skills/stacked-dependency-prs/` for other repos.
+
 For multi-layer upgrades (types → framework → prisma, etc.):
 
 1. Use GitHub **stacked pull requests** (`gh extension install github/gh-stack`).
 2. Build a linear stack bottom → top (safest / prerequisite layers first).
 3. `gh stack submit` so each PR targets the layer below; merge bottom-up (or merge the top ready PR to land contiguous lower layers). After a bottom merge, remaining layers auto-rebase.
+4. Run `pnpm install --no-frozen-lockfile` on **each** layer after rebase before pushing.
 
 ```bash
 gh stack init stack/deps-types stack/deps-next   # bottom → top
@@ -83,8 +86,8 @@ CI must be green on the PR (`build` job in `.github/workflows/ci.yml`).
 
 - Product features: issue → `feat/<slug>` → PR → green `build` → merge (see **Feature delivery process** above).
 - Include doc updates when FEATURES/ROADMAP/ASSESSMENT status changes.
-- Dependabot majors (Prisma 7, Next 16, TypeScript 7, Zod 4, etc.) need intentional upgrade PRs—not drive-by merges.
-- Prefer grouped Dependabot PRs; see `.github/dependabot.yml`.
+- Dependabot majors (Prisma 7, Next 16, TypeScript 7, Zod 4, etc.) need intentional **stacked** upgrade PRs—not drive-by parallel merges. See `.cursor/skills/stacked-dependency-prs/SKILL.md`.
+- Prefer grouped Dependabot **minor/patch** PRs; see `.github/dependabot.yml`.
 
 ## Tooling note
 
