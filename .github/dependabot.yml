@@ -4,9 +4,69 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
+    groups:
+      prisma:
+        patterns:
+          - "prisma"
+          - "@prisma/client"
+      aws-sdk:
+        patterns:
+          - "@aws-sdk/*"
+      types:
+        patterns:
+          - "@types/*"
+      lint-and-build:
+        patterns:
+          - "typescript"
+          - "esbuild"
+          - "turbo"
+          - "tsx"
+      app-framework:
+        patterns:
+          - "next"
+          - "react"
+          - "react-dom"
+          - "next-auth"
+          - "@auth/*"
+      production-minor-patch:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+        exclude-patterns:
+          - "prisma"
+          - "@prisma/client"
+          - "@aws-sdk/*"
+          - "next"
+          - "react"
+          - "react-dom"
+          - "next-auth"
+          - "@auth/*"
+      production-majors:
+        dependency-type: "production"
+        update-types:
+          - "major"
+        exclude-patterns:
+          - "prisma"
+          - "@prisma/client"
+          - "@aws-sdk/*"
+          - "next"
+          - "react"
+          - "react-dom"
+          - "next-auth"
+          - "@auth/*"
+          - "typescript"
+          - "esbuild"
+          - "turbo"
+          - "tsx"
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"

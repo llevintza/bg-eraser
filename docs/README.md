@@ -17,6 +17,10 @@ These docs are part of the product. They should change when behavior, scope, or 
 | [ADDING_BROKERS.md](ADDING_BROKERS.md) | How to extend the broker catalog |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change code *and* docs together |
 
+## Agent instructions
+
+Coding agents must load root [`AGENTS.md`](../AGENTS.md) (tool-agnostic). Stubs such as `CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/` only redirect there. When contribution rules change, update `AGENTS.md` and this hub’s links—not a per-tool policy fork.
+
 ## Doc rules
 
 1. **Status is explicit** — features use `shipped` / `partial` / `planned` / `wontfix` (see FEATURES.md).

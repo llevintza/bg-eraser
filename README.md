@@ -14,6 +14,7 @@ Start with the docs hub — these files evolve with the product:
 
 | Doc | What it answers |
 |-----|-----------------|
+| [AGENTS.md](AGENTS.md) | **Canonical instructions for AI coding agents** (any tool) |
 | [docs/README.md](docs/README.md) | Doc map and rules |
 | [docs/VISION.md](docs/VISION.md) | Problem, users, non-goals |
 | [docs/FEATURES.md](docs/FEATURES.md) | Feature list + **evaluation criteria** + status |

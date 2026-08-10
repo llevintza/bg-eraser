@@ -2,12 +2,15 @@
 
 Thanks for helping with BG Eraser. This project treats **documentation as a living product artifact**.
 
+AI coding agents (any vendor) must follow the root [AGENTS.md](../AGENTS.md). Humans can use this file; keep both in sync when contribution rules change.
+
 ## Ground rules
 
 1. Prefer small PRs with a clear FEATURES.md / ROADMAP.md impact.
 2. Do not commit secrets, `.env`, or real personal data (use `Jane Q. Public` fixtures).
 3. Do not claim broker removal success without an eval note under `docs/evals/`.
 4. CAPTCHA bypass services and residential proxy “farms” are out of scope (`wontfix`).
+5. Do not merge untested dependency majors; CI (`build`) must be green.
 
 ## Development setup
 
@@ -30,6 +33,7 @@ pnpm build
 | System boundaries / deploy topology | `docs/ARCHITECTURE.md` and/or `docs/DEPLOY.md` |
 | Broker YAML shape | `docs/ADDING_BROKERS.md` + catalog tests |
 | Security posture | `SECURITY.md` and planned `docs/THREAT_MODEL.md` |
+| Agent / contributor policy | `AGENTS.md` and this file |
 
 ## Adding a broker
 

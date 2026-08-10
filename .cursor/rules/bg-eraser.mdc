@@ -1,0 +1,12 @@
+---
+description: BG Eraser project rules — load AGENTS.md
+alwaysApply: true
+---
+
+# BG Eraser
+
+Follow the canonical, tool-agnostic instructions in [`AGENTS.md`](../../AGENTS.md).
+
+Living docs hub: [`docs/README.md`](../../docs/README.md).
+
+When product behavior, maturity, or roadmap changes, update the relevant living docs in the same change (FEATURES, ROADMAP, PRODUCT_ASSESSMENT, ARCHITECTURE as applicable). Never claim unverified removal success rates. Never commit real PII or secrets.

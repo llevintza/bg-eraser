@@ -38,7 +38,8 @@ flowchart LR
 - [x] Worker codepaths + CDK stacks
 - [x] Living docs: VISION, FEATURES, ROADMAP, ASSESSMENT
 - [x] Public GitHub repository `bg-eraser`
-- [ ] CI green on `main` (enable `.github/workflows/ci.yml` after `gh auth refresh -s workflow`)
+- [x] Agent-agnostic entrypoint (`AGENTS.md` + tool stubs)
+- [ ] CI green on `main` (workflow restored; confirm Actions run)
 
 ### Exit criteria (evaluation)
 
@@ -49,7 +50,9 @@ flowchart LR
 | E0.3 | Docs hub complete | README links to `docs/`; FEATURES has statuses |
 | E0.4 | Tests pass locally | `pnpm test && pnpm typecheck && pnpm build` |
 
-**Status:** Public repo live at https://github.com/llevintza/bg-eraser. Phase 0 exit pending CI enablement (`docs/examples/github-ci.yml` is the workflow source until the GitHub token has `workflow` scope).
+**Status:** Public repo live at https://github.com/llevintza/bg-eraser. CI workflow lives at `.github/workflows/ci.yml`; Dependabot uses grouped updates. Confirm E0.2 after the first green Actions run on `main`.
+
+**Platform hygiene (not a product phase):** Dependabot PRs are grouped (prisma, aws-sdk, types, lint-and-build, app-framework, production minor/patch vs majors) to reduce lockfile conflicts. Close superseded per-package Dependabot PRs rather than merging them serially.
 
 ---
 
@@ -146,9 +149,10 @@ flowchart LR
 
 ## Near-term priority (next 2–4 weeks)
 
-1. Finish Phase 0: restore `.github/workflows/ci.yml` from `docs/examples/github-ci.yml` once the GitHub CLI token includes the `workflow` scope (`gh auth refresh -h github.com -s repo,workflow`).
+1. Confirm Phase 0 E0.2 (green CI on `main`) and require the `build` check on branch protection.
 2. Start Phase 1: mock banner + secrets wiring + event timeline.
 3. Schedule first Phase 2 eval session (small broker set, fake PII only).
+4. Treat major dependency upgrades (Prisma 7, Next 16, TS 7, Zod 4) as intentional PRs after CI is required—not drive-by Dependabot merges.
 
 ## Doc revisions
 
@@ -156,3 +160,4 @@ flowchart LR
 |------|--------|
 | 2026-08-10 | Initial roadmap created with Phases 0–4 and evaluation gates. |
 | 2026-08-10 | Public repo published; CI temporarily mirrored under `docs/examples/` pending `workflow` token scope. |
+| 2026-08-10 | CI restored under `.github/workflows/`; Dependabot grouped; `AGENTS.md` added. |
