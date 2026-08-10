@@ -21,7 +21,11 @@ AI coding agents (any vendor) must follow the root [AGENTS.md](../AGENTS.md). Hu
 4. Ensure the required `build` check passes; update living docs in the same PR when behavior changes.
 5. Merge only after CI (and review as applicable).
 
-Exceptions: Dependabot PRs; mechanical docs/chore fixes may skip a long-form issue.
+Exceptions: Dependabot PRs (minor/patch groups); mechanical docs/chore fixes may skip a long-form issue.
+
+### Stacked dependency PRs
+
+For multi-package major upgrades, use GitHub stacked PRs (`gh stack`) so layers rebase automatically after each merge—see [AGENTS.md](../AGENTS.md). Do not merge parallel Dependabot majors that all target `main`.
 
 ## Development setup
 

@@ -1,27 +1,55 @@
 version: 2
 updates:
+  # Prefer green minor/patch groups against main.
+  # High-impact majors (Next, Prisma, TypeScript, etc.) are intentional
+  # stacked PRs via `gh stack` — see AGENTS.md — not parallel Dependabot PRs.
   - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    rebase-strategy: disabled
+    ignore:
+      - dependency-name: "next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "prisma"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/client"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "zod"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "nodemailer"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "next-auth"
+        update-types: ["version-update:semver-major"]
     groups:
-      prisma:
-        patterns:
-          - "prisma"
-          - "@prisma/client"
       aws-sdk:
         patterns:
           - "@aws-sdk/*"
+        update-types:
+          - "minor"
+          - "patch"
       types:
         patterns:
           - "@types/*"
+        update-types:
+          - "minor"
+          - "patch"
       lint-and-build:
         patterns:
-          - "typescript"
           - "esbuild"
           - "turbo"
           - "tsx"
+          - "typescript"
+        update-types:
+          - "minor"
+          - "patch"
       app-framework:
         patterns:
           - "next"
@@ -29,43 +57,28 @@ updates:
           - "react-dom"
           - "next-auth"
           - "@auth/*"
+        update-types:
+          - "minor"
+          - "patch"
+      prisma:
+        patterns:
+          - "prisma"
+          - "@prisma/client"
+        update-types:
+          - "minor"
+          - "patch"
       production-minor-patch:
         dependency-type: "production"
         update-types:
           - "minor"
           - "patch"
-        exclude-patterns:
-          - "prisma"
-          - "@prisma/client"
-          - "@aws-sdk/*"
-          - "next"
-          - "react"
-          - "react-dom"
-          - "next-auth"
-          - "@auth/*"
-      production-majors:
-        dependency-type: "production"
-        update-types:
-          - "major"
-        exclude-patterns:
-          - "prisma"
-          - "@prisma/client"
-          - "@aws-sdk/*"
-          - "next"
-          - "react"
-          - "react-dom"
-          - "next-auth"
-          - "@auth/*"
-          - "typescript"
-          - "esbuild"
-          - "turbo"
-          - "tsx"
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    rebase-strategy: disabled
     groups:
       github-actions:
         patterns:

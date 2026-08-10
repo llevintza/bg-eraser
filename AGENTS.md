@@ -25,7 +25,25 @@ Product features follow this path (do not land features as direct commits to `ma
 5. **Docs** — update living docs in the same PR when behavior or maturity changes (see below).
 6. **Merge** — merge only after review/CI; do not bypass required checks for feature work.
 
-Exceptions: Dependabot grouped updates (still require green CI); tiny docs-only or infra chore fixes may use `docs/` / `chore/` branches without a long issue when the change is mechanical—prefer an issue for anything user-facing.
+Exceptions: Dependabot **minor/patch** grouped updates (still require green CI); tiny docs-only or infra chore fixes may use `docs/` / `chore/` branches without a long issue when the change is mechanical—prefer an issue for anything user-facing.
+
+### Dependency upgrades and stacked PRs
+
+Do **not** open multiple major dependency PRs all targeting `main` (lockfile conflicts force manual rebases after every merge).
+
+For multi-layer upgrades (types → framework → prisma, etc.):
+
+1. Use GitHub **stacked pull requests** (`gh extension install github/gh-stack`).
+2. Build a linear stack bottom → top (safest / prerequisite layers first).
+3. `gh stack submit` so each PR targets the layer below; merge bottom-up (or merge the top ready PR to land contiguous lower layers). After a bottom merge, remaining layers auto-rebase.
+
+```bash
+gh stack init stack/deps-types stack/deps-next   # bottom → top
+gh stack submit --auto --open
+gh stack merge   # when CI is green
+```
+
+Dependabot is configured for grouped **minor/patch** only on high-impact packages; majors are intentional stacks.
 
 ## Mandatory living-docs policy
 
