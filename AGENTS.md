@@ -14,6 +14,19 @@ Living product docs: [docs/README.md](docs/README.md).
 2. Check [docs/ROADMAP.md](docs/ROADMAP.md) so work maps to a phase and its exit criteria.
 3. Prefer small PRs; do not merge blind major dependency bumps without CI green and intentional upgrade notes.
 
+## Feature delivery process
+
+Product features follow this path (do not land features as direct commits to `main` when an issue exists):
+
+1. **Issue** — open or use a GitHub issue with problem, design, and acceptance criteria.
+2. **Branch** — `feat/<slug>` (or `fix/` / `chore/` as appropriate) from up-to-date `main`.
+3. **PR** — open a pull request to `main` that references the issue (`Closes #N` / `Fixes #N`).
+4. **CI** — wait for the required `build` check to pass.
+5. **Docs** — update living docs in the same PR when behavior or maturity changes (see below).
+6. **Merge** — merge only after review/CI; do not bypass required checks for feature work.
+
+Exceptions: Dependabot grouped updates (still require green CI); tiny docs-only or infra chore fixes may use `docs/` / `chore/` branches without a long issue when the change is mechanical—prefer an issue for anything user-facing.
+
 ## Mandatory living-docs policy
 
 Documentation is part of the product. **Update docs in the same change** when behavior, maturity, or scope shifts:
@@ -50,6 +63,7 @@ CI must be green on the PR (`build` job in `.github/workflows/ci.yml`).
 
 ## Pull requests
 
+- Product features: issue → `feat/<slug>` → PR → green `build` → merge (see **Feature delivery process** above).
 - Include doc updates when FEATURES/ROADMAP/ASSESSMENT status changes.
 - Dependabot majors (Prisma 7, Next 16, TypeScript 7, Zod 4, etc.) need intentional upgrade PRs—not drive-by merges.
 - Prefer grouped Dependabot PRs; see `.github/dependabot.yml`.

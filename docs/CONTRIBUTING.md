@@ -11,6 +11,17 @@ AI coding agents (any vendor) must follow the root [AGENTS.md](../AGENTS.md). Hu
 3. Do not claim broker removal success without an eval note under `docs/evals/`.
 4. CAPTCHA bypass services and residential proxy “farms” are out of scope (`wontfix`).
 5. Do not merge untested dependency majors; CI (`build`) must be green.
+6. Product features: GitHub issue → `feat/<slug>` branch → PR to `main` → CI green → merge. Do not land user-facing features as direct commits to `main` when an issue exists.
+
+## Feature delivery
+
+1. Open (or reuse) a GitHub issue with problem, proposed design, and acceptance criteria.
+2. Create a branch from `main`: `feat/<slug>`, `fix/<slug>`, or `chore/<slug>`.
+3. Open a PR linking the issue (`Closes #N`).
+4. Ensure the required `build` check passes; update living docs in the same PR when behavior changes.
+5. Merge only after CI (and review as applicable).
+
+Exceptions: Dependabot PRs; mechanical docs/chore fixes may skip a long-form issue.
 
 ## Development setup
 
