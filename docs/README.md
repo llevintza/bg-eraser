@@ -19,7 +19,7 @@ These docs are part of the product. They should change when behavior, scope, or 
 
 ## Agent instructions
 
-Coding agents must load root [`AGENTS.md`](../AGENTS.md) (tool-agnostic). Stubs such as `CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/` only redirect there. When contribution rules change, update `AGENTS.md` and this hub’s links—not a per-tool policy fork.
+Coding agents must load root [`AGENTS.md`](../AGENTS.md) (tool-agnostic). Shared skills live under [`skills/`](../skills/README.md). Stubs such as `CLAUDE.md`, `GEMINI.md`, and `.cursor/*` only redirect to those canonical files—do not fork policy per tool.
 
 ## Doc rules
 

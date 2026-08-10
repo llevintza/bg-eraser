@@ -5,12 +5,12 @@ alwaysApply: true
 
 # Stacked dependency PRs
 
-When working on Dependabot PRs, `pnpm-lock.yaml` / package upgrades, or major bumps (Next, Prisma, TypeScript, Zod, etc.):
+When working on Dependabot PRs, lockfiles, or major dependency bumps:
 
-1. Read and follow the project skill [`.cursor/skills/stacked-dependency-prs/SKILL.md`](../skills/stacked-dependency-prs/SKILL.md).
-2. Do **not** leave multiple dependency PRs all targeting `main` (lockfile rebase wars).
+1. Follow the **canonical** skill [`skills/stacked-dependency-prs/SKILL.md`](../../skills/stacked-dependency-prs/SKILL.md) (agent-agnostic).
+2. Do **not** leave multiple dependency PRs all targeting `main`.
 3. Deliver related upgrades as a **linear stack** with `gh stack` (bottom = safest layer).
-4. Fix the lockfile with `pnpm install --no-frozen-lockfile` on **each** stack layer after rebase.
-5. Merge bottom-up only when CI `build` is green.
+4. Refresh the lockfile on **each** stack layer after rebase.
+5. Merge bottom-up only when CI is green.
 
-Also see root `AGENTS.md` (Dependency upgrades and stacked PRs).
+Also see root `AGENTS.md`.

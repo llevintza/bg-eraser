@@ -25,7 +25,7 @@ Exceptions: Dependabot PRs (minor/patch groups); mechanical docs/chore fixes may
 
 ### Stacked dependency PRs
 
-For multi-package major upgrades, use GitHub stacked PRs (`gh stack`) so layers rebase automatically after each merge. Agents: follow [`.cursor/skills/stacked-dependency-prs/SKILL.md`](../.cursor/skills/stacked-dependency-prs/SKILL.md) and [AGENTS.md](../AGENTS.md). Do not merge parallel Dependabot majors that all target `main`.
+For multi-package major upgrades, use GitHub stacked PRs (`gh stack`) so layers rebase automatically after each merge. Agents (any tool): follow [`skills/stacked-dependency-prs/SKILL.md`](../skills/stacked-dependency-prs/SKILL.md) and [AGENTS.md](../AGENTS.md). Do not merge parallel Dependabot majors that all target `main`.
 
 ## Development setup
 

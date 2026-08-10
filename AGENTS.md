@@ -31,7 +31,7 @@ Exceptions: Dependabot **minor/patch** grouped updates (still require green CI);
 
 Do **not** open multiple major dependency PRs all targeting `main` (lockfile conflicts force manual rebases after every merge).
 
-**Follow the skill:** [`.cursor/skills/stacked-dependency-prs/SKILL.md`](.cursor/skills/stacked-dependency-prs/SKILL.md) (Cursor rule: `.cursor/rules/stacked-dependency-prs.mdc`). Personal/global copy may live at `~/.cursor/skills/stacked-dependency-prs/` for other repos.
+**Follow the skill:** [`skills/stacked-dependency-prs/SKILL.md`](skills/stacked-dependency-prs/SKILL.md) (agent-agnostic). Cursor may also load a thin stub under `.cursor/skills/`; do not treat that stub as the source of truth.
 
 For multi-layer upgrades (types → framework → prisma, etc.):
 
@@ -86,7 +86,7 @@ CI must be green on the PR (`build` job in `.github/workflows/ci.yml`).
 
 - Product features: issue → `feat/<slug>` → PR → green `build` → merge (see **Feature delivery process** above).
 - Include doc updates when FEATURES/ROADMAP/ASSESSMENT status changes.
-- Dependabot majors (Prisma 7, Next 16, TypeScript 7, Zod 4, etc.) need intentional **stacked** upgrade PRs—not drive-by parallel merges. See `.cursor/skills/stacked-dependency-prs/SKILL.md`.
+- Dependabot majors (Prisma 7, Next 16, TypeScript 7, Zod 4, etc.) need intentional **stacked** upgrade PRs—not drive-by parallel merges. See [`skills/stacked-dependency-prs/SKILL.md`](skills/stacked-dependency-prs/SKILL.md).
 - Prefer grouped Dependabot **minor/patch** PRs; see `.github/dependabot.yml`.
 
 ## Tooling note
