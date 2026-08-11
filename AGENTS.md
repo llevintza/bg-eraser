@@ -1,6 +1,6 @@
 # Agent instructions (canonical)
 
-This file is the **single source of truth** for AI coding agents working in this repository (Cursor, Claude Code, Gemini, Muse, Codex, and others). Tool-specific stubs (`CLAUDE.md`, `.cursor/rules/`, `GEMINI.md`) only point here—do not duplicate policy elsewhere.
+This file is the **single source of truth** for AI coding agents working in this repository (Cursor, Claude Code, Gemini, Copilot, Muse, Codex, and others). Tool-specific hooks (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.claude/skills/`, `.cursor/`) exist only so each harness auto-loads this file and the shared skills—they import, symlink, or redirect, and never carry policy of their own.
 
 ## What this project is
 
@@ -25,7 +25,32 @@ Product features follow this path (do not land features as direct commits to `ma
 5. **Docs** — update living docs in the same PR when behavior or maturity changes (see below).
 6. **Merge** — merge only after review/CI; do not bypass required checks for feature work.
 
-Exceptions: Dependabot grouped updates (still require green CI); tiny docs-only or infra chore fixes may use `docs/` / `chore/` branches without a long issue when the change is mechanical—prefer an issue for anything user-facing.
+Exceptions: Dependabot **minor/patch** grouped updates (still require green CI); tiny docs-only or infra chore fixes may use `docs/` / `chore/` branches without a long issue when the change is mechanical—prefer an issue for anything user-facing.
+
+### Dependency upgrades and stacked PRs
+
+Do **not** open multiple major dependency PRs all targeting `main` (lockfile conflicts force manual rebases after every merge).
+
+**Follow the skill:** [`skills/stacked-dependency-prs/SKILL.md`](skills/stacked-dependency-prs/SKILL.md) (agent-agnostic). It is the source of truth; the harness hooks (`.claude/skills/` symlink, `.github/copilot-instructions.md`, `.cursor/`, and the `@` imports in `CLAUDE.md` / `GEMINI.md`) exist only so each tool actually loads it.
+
+For multi-layer upgrades (types → framework → prisma, etc.):
+
+1. Use GitHub **stacked pull requests** (`gh extension install github/gh-stack`).
+2. Build a linear stack bottom → top (safest / prerequisite layers first), branching with `git checkout -b` (never `-B`, which discards an existing layer).
+3. `gh stack submit --auto --open` so each PR targets the layer below and is not left as a draft.
+4. Merge **one layer at a time** with `gh stack merge <pr-number>` — bare `gh stack merge` lands the whole stack without prompting in a non-interactive shell, and never checks CI.
+5. After each merge run `gh stack rebase && gh stack push`; layers do **not** rebase themselves. Re-run `pnpm install --no-frozen-lockfile` on any layer whose lockfile is now stale.
+
+```bash
+gh stack init --base main stack/deps-types stack/deps-next   # bottom → top
+gh stack submit --auto --open
+gh stack merge <bottom-pr-number>   # after its `build` check is green
+gh stack rebase && gh stack push    # cascade the remaining layers
+```
+
+CI covers every layer: `.github/workflows/ci.yml` runs on `stack/**` as well as `main`.
+
+Dependabot never proposes majors at all — `.github/dependabot.yml` ignores `semver-major` repo-wide (plus `semver-minor` for pre-1.0 packages, whose minors are the breaking ones). Majors surface through the weekly [`dependency-majors`](.github/workflows/dependency-majors.yml) tracking issue and land as intentional stacks.
 
 ## Mandatory living-docs policy
 
@@ -40,6 +65,8 @@ Documentation is part of the product. **Update docs in the same change** when be
 | Broker YAML shape or adapter contract | [docs/ADDING_BROKERS.md](docs/ADDING_BROKERS.md) + catalog tests |
 | Security posture | [SECURITY.md](SECURITY.md) (and `docs/THREAT_MODEL.md` when it exists) |
 | How humans/agents should contribute | This file **and** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) |
+| Dependency / stacked-PR procedure | [`skills/stacked-dependency-prs/SKILL.md`](skills/stacked-dependency-prs/SKILL.md) (canonical) — then re-check this file, [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md), and [docs/ROADMAP.md](docs/ROADMAP.md) for restated claims |
+| Dependabot grouping or ignore rules | [`.github/dependabot.yml`](.github/dependabot.yml) **and** the Dependabot claims in this file and [docs/ROADMAP.md](docs/ROADMAP.md) |
 
 **Do not** claim broker coverage counts, removal success rates, or legal guarantees that have not been measured and recorded under [docs/evals/](docs/evals/).
 
@@ -65,9 +92,9 @@ CI must be green on the PR (`build` job in `.github/workflows/ci.yml`).
 
 - Product features: issue → `feat/<slug>` → PR → green `build` → merge (see **Feature delivery process** above).
 - Include doc updates when FEATURES/ROADMAP/ASSESSMENT status changes.
-- Dependabot majors (Prisma 7, Next 16, TypeScript 7, Zod 4, etc.) need intentional upgrade PRs—not drive-by merges.
-- Prefer grouped Dependabot PRs; see `.github/dependabot.yml`.
+- Majors (Prisma 7, Next 16, TypeScript 7, Zod 4, etc.) need intentional **stacked** upgrade PRs—not drive-by parallel merges. See [`skills/stacked-dependency-prs/SKILL.md`](skills/stacked-dependency-prs/SKILL.md). Dependabot will not open them; watch the `dependency-majors` tracking issue instead.
+- Dependabot opens only grouped **minor/patch** PRs; see `.github/dependabot.yml`.
 
 ## Tooling note
 
-If your harness looks for `CLAUDE.md`, `GEMINI.md`, or Cursor rules, load **this file** first and follow it.
+If your harness looks for `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, or Cursor rules, load **this file** first and follow it. Adding a new harness means adding a hook at the path that harness actually auto-loads—not another copy of the rules.

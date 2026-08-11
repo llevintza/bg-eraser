@@ -19,7 +19,7 @@ These docs are part of the product. They should change when behavior, scope, or 
 
 ## Agent instructions
 
-Coding agents must load root [`AGENTS.md`](../AGENTS.md) (tool-agnostic). Stubs such as `CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/` only redirect there. When contribution rules change, update `AGENTS.md` and this hub’s links—not a per-tool policy fork.
+Coding agents must load root [`AGENTS.md`](../AGENTS.md) (tool-agnostic). Shared skills live under [`skills/`](../skills/README.md). Per-harness hooks (`CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.claude/skills/`, `.cursor/*`) exist so each tool auto-loads those canonical files—they import, symlink, or redirect, and never fork policy per tool. See [`skills/README.md`](../skills/README.md) for which path each harness loads.
 
 ## Doc rules
 

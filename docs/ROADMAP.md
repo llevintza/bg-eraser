@@ -50,9 +50,9 @@ flowchart LR
 | E0.3 | Docs hub complete | README links to `docs/`; FEATURES has statuses |
 | E0.4 | Tests pass locally | `pnpm test && pnpm typecheck && pnpm build` |
 
-**Status:** Phase 0 exit criteria met. Public repo + living docs + green CI with required `build` status on `main`. Dependabot uses grouped updates; treat major group PRs as intentional upgrades, not drive-by merges.
+**Status:** Phase 0 exit criteria met. Public repo + living docs + green CI with required `build` status on `main`. Dependabot opens grouped **minor/patch** PRs only; majors are never auto-proposed and are delivered as intentional stacked PRs, not drive-by merges.
 
-**Platform hygiene (not a product phase):** Dependabot PRs are grouped (prisma, aws-sdk, types, lint-and-build, app-framework, production minor/patch vs majors) to reduce lockfile conflicts.
+**Platform hygiene (not a product phase):** Dependabot PRs are grouped (prisma, aws-sdk, types, lint-and-build, app-framework, and a catch-all production group) to reduce lockfile conflicts. Majors are ignored repo-wide — along with `semver-minor` for pre-1.0 packages, whose minor releases are the breaking ones — and instead surface in a weekly `dependency-majors` tracking issue. Upgrading a major means building a stack per [`skills/stacked-dependency-prs/SKILL.md`](../skills/stacked-dependency-prs/SKILL.md).
 
 ---
 
@@ -151,7 +151,7 @@ flowchart LR
 
 1. Start Phase 1: mock banner + secrets wiring + event timeline.
 2. Schedule first Phase 2 eval session (small broker set, fake PII only).
-3. Treat major dependency upgrades (Prisma 7, Next 16, TS 7, Zod 4) as intentional PRs—Dependabot now opens them as groups; merge only after CI green and upgrade notes.
+3. Treat major dependency upgrades (Prisma 7, Next 16, TS 7, Zod 4) as intentional stacked PRs—Dependabot no longer opens majors at all; pick them up from the weekly `dependency-majors` tracking issue and merge only after CI is green on each layer, with upgrade notes.
 
 ## Doc revisions
 

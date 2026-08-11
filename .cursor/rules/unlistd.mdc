@@ -1,5 +1,5 @@
 ---
-description: Unlistd project rules — load AGENTS.md
+description: Unlistd project rules — load AGENTS.md and stacked-deps skill
 alwaysApply: true
 ---
 
@@ -10,3 +10,5 @@ Follow the canonical, tool-agnostic instructions in [`AGENTS.md`](../../AGENTS.m
 Living docs hub: [`docs/README.md`](../../docs/README.md).
 
 When product behavior, maturity, or roadmap changes, update the relevant living docs in the same change (FEATURES, ROADMAP, PRODUCT_ASSESSMENT, ARCHITECTURE as applicable). Never claim unverified removal success rates. Never commit real PII or secrets.
+
+For Dependabot / lockfile / major dependency upgrades, follow the agent-agnostic skill [`skills/stacked-dependency-prs/SKILL.md`](../../skills/stacked-dependency-prs/SKILL.md): deliver updates as **bundled stacked PRs**, not parallel PRs against `main`.

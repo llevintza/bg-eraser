@@ -1,27 +1,56 @@
 version: 2
 updates:
+  # Policy: Dependabot only ever proposes grouped MINOR/PATCH updates against main.
+  # Majors are never auto-proposed — they land as intentional stacked PRs via
+  # `gh stack` (see skills/stacked-dependency-prs/SKILL.md). Majors stay visible
+  # via .github/workflows/dependency-majors.yml, which opens a weekly tracking issue.
   - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    # Must stay `auto`. `main` has required_status_checks.strict = true, so a PR
+    # that falls behind cannot merge until its branch is updated; with rebasing
+    # disabled Dependabot would never refresh it and every open PR would rot
+    # behind the first merge — the manual-rebase loop this policy exists to avoid.
+    rebase-strategy: auto
+    ignore:
+      # Suppress ALL majors, not a hand-maintained package list. A per-package
+      # list leaves every unlisted package (playwright, yaml, turbo, @types/*, …)
+      # opening its own ungrouped major PR against main, which is exactly the
+      # parallel-lockfile-PR pattern the stacked-PR policy forbids.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # Pre-1.0 packages ship breaking changes in MINOR releases (0.24 -> 0.25),
+      # which Dependabot classifies as semver-minor, so the rule above never
+      # matches them. Pin these to patch-only so a breaking 0.x bump cannot
+      # arrive through the "grouped minor/patch needs no issue" exception.
+      - dependency-name: "esbuild"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "source-map-support"
+        update-types: ["version-update:semver-minor"]
     groups:
-      prisma:
-        patterns:
-          - "prisma"
-          - "@prisma/client"
       aws-sdk:
         patterns:
           - "@aws-sdk/*"
+        update-types:
+          - "minor"
+          - "patch"
       types:
         patterns:
           - "@types/*"
+        update-types:
+          - "minor"
+          - "patch"
       lint-and-build:
         patterns:
-          - "typescript"
           - "esbuild"
           - "turbo"
           - "tsx"
+          - "typescript"
+        update-types:
+          - "minor"
+          - "patch"
       app-framework:
         patterns:
           - "next"
@@ -29,43 +58,45 @@ updates:
           - "react-dom"
           - "next-auth"
           - "@auth/*"
-      production-minor-patch:
-        dependency-type: "production"
         update-types:
           - "minor"
           - "patch"
-        exclude-patterns:
+      prisma:
+        patterns:
           - "prisma"
           - "@prisma/client"
-          - "@aws-sdk/*"
-          - "next"
-          - "react"
-          - "react-dom"
-          - "next-auth"
-          - "@auth/*"
-      production-majors:
-        dependency-type: "production"
         update-types:
-          - "major"
+          - "minor"
+          - "patch"
+      # Catch-all for remaining production deps. The exclusions are load-bearing:
+      # without them this group also matches every package above, and correct
+      # routing would depend on group declaration order rather than being explicit.
+      production-minor-patch:
+        dependency-type: "production"
         exclude-patterns:
-          - "prisma"
-          - "@prisma/client"
           - "@aws-sdk/*"
-          - "next"
-          - "react"
-          - "react-dom"
-          - "next-auth"
-          - "@auth/*"
-          - "typescript"
+          - "@types/*"
           - "esbuild"
           - "turbo"
           - "tsx"
+          - "typescript"
+          - "next"
+          - "react"
+          - "react-dom"
+          - "next-auth"
+          - "@auth/*"
+          - "prisma"
+          - "@prisma/client"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    rebase-strategy: auto
     groups:
       github-actions:
         patterns:
