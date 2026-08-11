@@ -3,10 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   transpilePackages: [
-    "@bg-eraser/shared",
-    "@bg-eraser/broker-catalog",
-    "@bg-eraser/db",
-    "@bg-eraser/jobs",
+    "@unlistd/shared",
+    "@unlistd/broker-catalog",
+    "@unlistd/db",
+    "@unlistd/jobs",
   ],
   serverExternalPackages: ["@prisma/client"],
 };

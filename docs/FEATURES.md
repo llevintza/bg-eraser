@@ -1,6 +1,6 @@
 # Features
 
-Feature inventory for BG Eraser. Each feature has a **status** and **evaluation** criteria so delivery can be judged, not just claimed.
+Feature inventory for Unlistd. Each feature has a **status** and **evaluation** criteria so delivery can be judged, not just claimed.
 
 ## Status legend
 

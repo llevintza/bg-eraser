@@ -28,7 +28,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Validate broker catalog
-        run: pnpm --filter @bg-eraser/broker-catalog test
+        run: pnpm --filter @unlistd/broker-catalog test
 
       - name: Typecheck
         run: pnpm typecheck

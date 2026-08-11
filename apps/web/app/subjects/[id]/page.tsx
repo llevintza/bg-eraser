@@ -3,14 +3,14 @@ import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/session";
 import { statusLabel } from "@/lib/copy";
 import { dispatchRemovalJob } from "@/lib/dispatch";
-import { getEnabledBrokers } from "@bg-eraser/broker-catalog";
+import { getEnabledBrokers } from "@unlistd/broker-catalog";
 import {
   addRemovalEvent,
   getSubjectForOwner,
   prisma,
   upsertRemovalRequest,
-} from "@bg-eraser/db";
-import type { EmailRemovalJob, FormRemovalJob } from "@bg-eraser/shared";
+} from "@unlistd/db";
+import type { EmailRemovalJob, FormRemovalJob } from "@unlistd/shared";
 
 export default async function SubjectDetailPage({
   params,

@@ -1,5 +1,5 @@
 import type { SQSEvent, SQSHandler } from "aws-lambda";
-import type { EmailRemovalJob } from "@bg-eraser/shared";
+import type { EmailRemovalJob } from "@unlistd/shared";
 import { processEmailRemoval } from "./email-processor.js";
 
 export const handler: SQSHandler = async (event: SQSEvent) => {

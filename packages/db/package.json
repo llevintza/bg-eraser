@@ -1,5 +1,5 @@
 {
-  "name": "@bg-eraser/db",
+  "name": "@unlistd/db",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -21,7 +21,7 @@
     "test": "node --import tsx --test $(find src -type f -name '*.test.ts')"
   },
   "dependencies": {
-    "@bg-eraser/shared": "workspace:*",
+    "@unlistd/shared": "workspace:*",
     "@prisma/client": "^6.1.0"
   },
   "devDependencies": {

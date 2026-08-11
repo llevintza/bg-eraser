@@ -1,4 +1,4 @@
-export const AUTHORIZATION_TEXT = `I authorize this self-hosted BG Eraser instance to act as my authorized agent (or as agent for the household member identified in this profile) for the limited purpose of submitting personal information deletion and opt-out requests to data brokers and people-search services.
+export const AUTHORIZATION_TEXT = `I authorize this self-hosted Unlistd instance to act as my authorized agent (or as agent for the household member identified in this profile) for the limited purpose of submitting personal information deletion and opt-out requests to data brokers and people-search services.
 
 I understand that:
 - This software is provided as-is and does not constitute legal advice.

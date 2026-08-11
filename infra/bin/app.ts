@@ -13,17 +13,17 @@ const env = {
   region: process.env.CDK_DEFAULT_REGION ?? "us-east-1",
 };
 
-const network = new NetworkStack(app, "BgEraserNetwork", { env });
-const data = new DataStack(app, "BgEraserData", {
+const network = new NetworkStack(app, "UnlistdNetwork", { env });
+const data = new DataStack(app, "UnlistdData", {
   env,
   vpc: network.vpc,
 });
-const mail = new MailStack(app, "BgEraserMail", {
+const mail = new MailStack(app, "UnlistdMail", {
   env,
   // Set -c domainName=example.com when you have a verified domain
   domainName: app.node.tryGetContext("domainName"),
 });
-const workers = new WorkersStack(app, "BgEraserWorkers", {
+const workers = new WorkersStack(app, "UnlistdWorkers", {
   env,
   vpc: network.vpc,
   databaseSecret: data.dbSecret,
@@ -31,7 +31,7 @@ const workers = new WorkersStack(app, "BgEraserWorkers", {
   inboundBucket: mail.inboundBucket,
   databaseName: data.databaseName,
 });
-new AppStack(app, "BgEraserApp", {
+new AppStack(app, "UnlistdApp", {
   env,
   vpc: network.vpc,
   databaseSecret: data.dbSecret,

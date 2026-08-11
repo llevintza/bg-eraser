@@ -1,6 +1,6 @@
 # Roadmap
 
-Phased plan for BG Eraser. Each phase has **deliverables**, **evaluation / exit criteria**, and a target maturity bar.
+Phased plan for Unlistd. Each phase has **deliverables**, **evaluation / exit criteria**, and a target maturity bar.
 
 Priorities may shift; when they do, update this file in the same PR as the decision (or immediately after).
 
@@ -37,7 +37,7 @@ flowchart LR
 - [x] Seed broker catalog (≥10) with email/form/manual mix
 - [x] Worker codepaths + CDK stacks
 - [x] Living docs: VISION, FEATURES, ROADMAP, ASSESSMENT
-- [x] Public GitHub repository `bg-eraser`
+- [x] Public GitHub repository `unlistd`
 - [x] Agent-agnostic entrypoint (`AGENTS.md` + tool stubs)
 - [x] CI green on `main` (`.github/workflows/ci.yml`, required `build` check)
 

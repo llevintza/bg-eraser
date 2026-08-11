@@ -1,5 +1,5 @@
 import type { SQSEvent, SQSHandler } from "aws-lambda";
-import type { FormRemovalJob } from "@bg-eraser/shared";
+import type { FormRemovalJob } from "@unlistd/shared";
 import { processFormRemoval } from "./form-processor.js";
 
 export const handler: SQSHandler = async (event: SQSEvent) => {

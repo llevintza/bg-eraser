@@ -33,7 +33,7 @@ export class MailStack extends cdk.Stack {
       });
 
       const ruleSet = new ses.ReceiptRuleSet(this, "InboundRules", {
-        receiptRuleSetName: "bg-eraser-inbound",
+        receiptRuleSetName: "unlistd-inbound",
       });
 
       ruleSet.addRule("StoreInbound", {

@@ -1,4 +1,4 @@
-import { decryptJson, encryptJson, type SubjectPii } from "@bg-eraser/shared";
+import { decryptJson, encryptJson, type SubjectPii } from "@unlistd/shared";
 import { prisma } from "./client.js";
 
 function encryptionKey(): string {

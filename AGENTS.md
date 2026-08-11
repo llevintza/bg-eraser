@@ -4,7 +4,7 @@ This file is the **single source of truth** for AI coding agents working in this
 
 ## What this project is
 
-**BG Eraser** (*background check & PII eraser*) is a self-hosted, open-source toolkit for household data-broker / people-search removal requests, run in the operator’s own AWS account.
+**Unlistd** (*get unlisted from data brokers & people-search sites*) is a self-hosted, open-source toolkit for household data-broker / people-search removal requests, run in the operator’s own AWS account.
 
 Living product docs: [docs/README.md](docs/README.md).
 

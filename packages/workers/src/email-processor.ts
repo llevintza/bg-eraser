@@ -1,12 +1,12 @@
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
-import { buildRemovalEmail, getBroker } from "@bg-eraser/broker-catalog";
+import { buildRemovalEmail, getBroker } from "@unlistd/broker-catalog";
 import {
   addRemovalEvent,
   decryptSubjectPii,
   prisma,
   updateRemovalStatus,
-} from "@bg-eraser/db";
-import type { EmailRemovalJob } from "@bg-eraser/shared";
+} from "@unlistd/db";
+import type { EmailRemovalJob } from "@unlistd/shared";
 import { isMockMode, requireEnv } from "./env.js";
 
 const ses = new SESClient({ region: process.env.AWS_REGION ?? "us-east-1" });

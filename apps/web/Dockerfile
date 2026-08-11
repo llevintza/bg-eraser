@@ -11,11 +11,11 @@ RUN pnpm install --frozen-lockfile
 
 FROM deps AS build
 COPY . .
-RUN pnpm --filter @bg-eraser/shared build \
- && pnpm --filter @bg-eraser/broker-catalog build \
- && pnpm --filter @bg-eraser/db build \
- && pnpm --filter @bg-eraser/workers build \
- && pnpm --filter @bg-eraser/web build
+RUN pnpm --filter @unlistd/shared build \
+ && pnpm --filter @unlistd/broker-catalog build \
+ && pnpm --filter @unlistd/db build \
+ && pnpm --filter @unlistd/workers build \
+ && pnpm --filter @unlistd/web build
 
 FROM node:20-bookworm-slim AS runner
 WORKDIR /app

@@ -1,5 +1,5 @@
 {
-  "name": "bg-eraser",
+  "name": "unlistd",
   "private": true,
   "version": "0.1.0",
   "description": "Self-hosted personal data broker removal platform",
@@ -10,9 +10,9 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "db:generate": "pnpm --filter @bg-eraser/db generate",
-    "db:migrate": "pnpm --filter @bg-eraser/db migrate",
-    "db:push": "pnpm --filter @bg-eraser/db push"
+    "db:generate": "pnpm --filter @unlistd/db generate",
+    "db:migrate": "pnpm --filter @unlistd/db migrate",
+    "db:push": "pnpm --filter @unlistd/db push"
   },
   "devDependencies": {
     "turbo": "^2.3.3",
