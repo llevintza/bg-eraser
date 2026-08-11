@@ -1,6 +1,6 @@
 # Roadmap
 
-Phased plan for BG Eraser. Each phase has **deliverables**, **evaluation / exit criteria**, and a target maturity bar.
+Phased plan for Unlistd. Each phase has **deliverables**, **evaluation / exit criteria**, and a target maturity bar.
 
 Priorities may shift; when they do, update this file in the same PR as the decision (or immediately after).
 
@@ -37,7 +37,7 @@ flowchart LR
 - [x] Seed broker catalog (≥10) with email/form/manual mix
 - [x] Worker codepaths + CDK stacks
 - [x] Living docs: VISION, FEATURES, ROADMAP, ASSESSMENT
-- [x] Public GitHub repository `bg-eraser`
+- [x] Public GitHub repository `unlistd`
 - [x] Agent-agnostic entrypoint (`AGENTS.md` + tool stubs)
 - [x] CI green on `main` (`.github/workflows/ci.yml`, required `build` check)
 
@@ -151,7 +151,7 @@ flowchart LR
 
 1. Start Phase 1: mock banner + secrets wiring + event timeline.
 2. Schedule first Phase 2 eval session (small broker set, fake PII only).
-3. Treat major dependency upgrades (Prisma 7, Next 16, TS 7, Zod 4) as intentional PRs—Dependabot now opens them as groups; merge only after CI green and upgrade notes.
+3. Treat major dependency upgrades (Prisma 7, Next 16, TS 7, Zod 4) as intentional stacked PRs—Dependabot no longer opens majors at all; pick them up from the weekly `dependency-majors` tracking issue and merge only after CI is green on each layer, with upgrade notes.
 
 ## Doc revisions
 

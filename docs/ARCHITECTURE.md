@@ -1,10 +1,10 @@
 # Architecture
 
-High-level design for BG Eraser. Update when component boundaries or deploy topology change.
+High-level design for Unlistd. Update when component boundaries or deploy topology change.
 
 ## Context
 
-BG Eraser is a **self-hosted** removal request platform:
+Unlistd is a **self-hosted** removal request platform:
 
 - Web app for household profiles and status
 - Job workers for email and browser form submissions

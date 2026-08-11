@@ -3,8 +3,13 @@ import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from "node:
 const ALGO = "aes-256-gcm";
 const IV_LENGTH = 12;
 
+// Historic salt from the pre-Unlistd product name. It is part of the key
+// derivation, so changing it would make every stored PII record undecryptable.
+// Do not rename it without a re-encryption migration.
+const KEY_SALT = "bg-eraser-pii";
+
 function deriveKey(secret: string): Buffer {
-  return scryptSync(secret, "bg-eraser-pii", 32);
+  return scryptSync(secret, KEY_SALT, 32);
 }
 
 /**

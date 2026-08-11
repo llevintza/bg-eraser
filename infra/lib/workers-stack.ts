@@ -143,7 +143,7 @@ export class WorkersStack extends cdk.Stack {
       image: ecs.ContainerImage.fromAsset(path.join(__dirname, "..", ".."), {
         file: "packages/workers/Dockerfile",
       }),
-      logging: ecs.LogDrivers.awsLogs({ streamPrefix: "bg-eraser-form" }),
+      logging: ecs.LogDrivers.awsLogs({ streamPrefix: "unlistd-form" }),
       environment: {
         MOCK_WORKERS: "false",
         EVIDENCE_BUCKET: props.evidenceBucket.bucketName,

@@ -1,4 +1,4 @@
-import type { SubjectPii } from "@bg-eraser/shared";
+import type { SubjectPii } from "@unlistd/shared";
 
 const TOKEN_RE = /\{\{\s*([\w.]+)\s*\}\}/g;
 

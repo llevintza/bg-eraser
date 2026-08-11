@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { RemovalStatus } from "@bg-eraser/shared";
+import type { RemovalStatus } from "@unlistd/shared";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "./client.js";
 

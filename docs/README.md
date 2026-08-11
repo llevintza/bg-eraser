@@ -1,6 +1,6 @@
-# BG Eraser documentation
+# Unlistd documentation
 
-Living product documentation for **BG Eraser** (*background check & PII eraser*): a self-hosted platform that finds and removes personal information from data brokers and people-search sites.
+Living product documentation for **Unlistd** (*get unlisted from data brokers & people-search sites*): a self-hosted platform that finds and removes personal information from data brokers and people-search sites.
 
 These docs are part of the product. They should change when behavior, scope, or priorities change—not only when code lands.
 

@@ -1,5 +1,5 @@
 import { SQSClient, SendMessageCommand } from "@aws-sdk/client-sqs";
-import type { RemovalJob } from "@bg-eraser/shared";
+import type { RemovalJob } from "@unlistd/shared";
 
 const sqs = new SQSClient({ region: process.env.AWS_REGION ?? "us-east-1" });
 

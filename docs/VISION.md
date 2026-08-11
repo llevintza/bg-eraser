@@ -1,8 +1,8 @@
 # Vision
 
-## What BG Eraser is
+## What Unlistd is
 
-**BG Eraser** (*background check & PII eraser*) is an open-source, self-hosted system that helps a small trusted group (you and family/friends) reduce exposure of personal information on data-broker and people-search sites.
+**Unlistd** (*get unlisted from data brokers & people-search sites*) is an open-source, self-hosted system that helps a small trusted group (you and family/friends) reduce exposure of personal information on data-broker and people-search sites.
 
 It runs in **your** AWS account. You own the data, the keys, and the removal trail.
 

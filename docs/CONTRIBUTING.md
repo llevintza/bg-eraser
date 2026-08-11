@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with BG Eraser. This project treats **documentation as a living product artifact**.
+Thanks for helping with Unlistd. This project treats **documentation as a living product artifact**.
 
 AI coding agents (any vendor) must follow the root [AGENTS.md](../AGENTS.md). Humans can use this file; keep both in sync when contribution rules change.
 

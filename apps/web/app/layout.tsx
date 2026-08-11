@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BG Eraser",
+  title: "Unlistd",
   description: "Self-hosted personal data broker removal platform",
 };
 

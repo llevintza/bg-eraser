@@ -1,5 +1,5 @@
 import { SQSClient, SendMessageCommand } from "@aws-sdk/client-sqs";
-import type { EmailRemovalJob, FormRemovalJob, RemovalJob } from "@bg-eraser/shared";
+import type { EmailRemovalJob, FormRemovalJob, RemovalJob } from "@unlistd/shared";
 import { isMockMode } from "./env.js";
 
 const sqs = new SQSClient({ region: process.env.AWS_REGION ?? "us-east-1" });

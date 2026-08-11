@@ -2,8 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/session";
 import { AUTHORIZATION_TEXT } from "@/lib/copy";
-import { createSubject } from "@bg-eraser/db";
-import type { SubjectPii } from "@bg-eraser/shared";
+import { createSubject } from "@unlistd/db";
+import type { SubjectPii } from "@unlistd/shared";
 
 export default async function NewSubjectPage() {
   await requireUser();

@@ -1,5 +1,5 @@
 import { processFormRemoval } from "./form-processor.js";
-import type { FormRemovalJob } from "@bg-eraser/shared";
+import type { FormRemovalJob } from "@unlistd/shared";
 
 async function main() {
   const raw = process.env.FORM_JOB_JSON;

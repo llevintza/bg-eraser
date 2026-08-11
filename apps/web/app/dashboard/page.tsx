@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/session";
-import { listNeedsManual, listSubjectsForOwner } from "@bg-eraser/db";
+import { listNeedsManual, listSubjectsForOwner } from "@unlistd/db";
 import { signOut } from "@/auth";
 
 function summarize(statuses: { status: string }[]) {

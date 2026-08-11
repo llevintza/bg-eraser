@@ -12,7 +12,7 @@ export interface DataStackProps extends cdk.StackProps {
 export class DataStack extends cdk.Stack {
   readonly dbSecret: secretsmanager.ISecret;
   readonly evidenceBucket: s3.Bucket;
-  readonly databaseName = "bg_eraser";
+  readonly databaseName = "unlistd";
   readonly cluster: rds.DatabaseCluster;
 
   constructor(scope: Construct, id: string, props: DataStackProps) {
@@ -20,7 +20,7 @@ export class DataStack extends cdk.Stack {
 
     this.dbSecret = new secretsmanager.Secret(this, "DbSecret", {
       generateSecretString: {
-        secretStringTemplate: JSON.stringify({ username: "bg_eraser" }),
+        secretStringTemplate: JSON.stringify({ username: "unlistd" }),
         generateStringKey: "password",
         excludePunctuation: true,
       },
@@ -50,7 +50,7 @@ export class DataStack extends cdk.Stack {
     });
 
     new secretsmanager.Secret(this, "AppSecrets", {
-      secretName: "bg-eraser/app",
+      secretName: "unlistd/app",
       generateSecretString: {
         secretStringTemplate: JSON.stringify({
           AUTH_SECRET: "",

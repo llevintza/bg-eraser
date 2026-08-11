@@ -4,11 +4,11 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: bg_eraser
-      POSTGRES_PASSWORD: bg_eraser
-      POSTGRES_DB: bg_eraser
+      POSTGRES_USER: unlistd
+      POSTGRES_PASSWORD: unlistd
+      POSTGRES_DB: unlistd
     volumes:
-      - bg_eraser_pg:/var/lib/postgresql/data
+      - unlistd_pg:/var/lib/postgresql/data
 
 volumes:
-  bg_eraser_pg:
+  unlistd_pg:

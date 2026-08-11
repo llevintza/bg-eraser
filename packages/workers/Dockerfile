@@ -13,11 +13,11 @@ COPY apps ./apps
 
 RUN corepack enable && corepack prepare pnpm@9.15.0 --activate && \
     pnpm install --frozen-lockfile && \
-    pnpm --filter @bg-eraser/shared build && \
-    pnpm --filter @bg-eraser/broker-catalog build && \
-    pnpm --filter @bg-eraser/db build && \
-    pnpm --filter @bg-eraser/workers build && \
-    pnpm --filter @bg-eraser/workers exec playwright install --with-deps chromium
+    pnpm --filter @unlistd/shared build && \
+    pnpm --filter @unlistd/broker-catalog build && \
+    pnpm --filter @unlistd/db build && \
+    pnpm --filter @unlistd/workers build && \
+    pnpm --filter @unlistd/workers exec playwright install --with-deps chromium
 
 WORKDIR /app/packages/workers
 CMD ["node", "dist/form-runner.js"]

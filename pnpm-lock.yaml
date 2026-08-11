@@ -23,16 +23,16 @@ importers:
       '@aws-sdk/client-sqs':
         specifier: ^3.712.0
         version: 3.1106.0
-      '@bg-eraser/broker-catalog':
+      '@unlistd/broker-catalog':
         specifier: workspace:*
         version: link:../../packages/broker-catalog
-      '@bg-eraser/db':
+      '@unlistd/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@bg-eraser/jobs':
+      '@unlistd/jobs':
         specifier: workspace:*
         version: link:../../packages/jobs
-      '@bg-eraser/shared':
+      '@unlistd/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       next:
@@ -100,7 +100,7 @@ importers:
 
   packages/broker-catalog:
     dependencies:
-      '@bg-eraser/shared':
+      '@unlistd/shared':
         specifier: workspace:*
         version: link:../shared
       yaml:
@@ -122,12 +122,12 @@ importers:
 
   packages/db:
     dependencies:
-      '@bg-eraser/shared':
-        specifier: workspace:*
-        version: link:../shared
       '@prisma/client':
         specifier: ^6.1.0
         version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
+      '@unlistd/shared':
+        specifier: workspace:*
+        version: link:../shared
     devDependencies:
       '@types/node':
         specifier: ^26.2.0
@@ -147,7 +147,7 @@ importers:
       '@aws-sdk/client-sqs':
         specifier: ^3.712.0
         version: 3.1106.0
-      '@bg-eraser/shared':
+      '@unlistd/shared':
         specifier: workspace:*
         version: link:../shared
     devDependencies:
@@ -184,13 +184,13 @@ importers:
       '@aws-sdk/client-sqs':
         specifier: ^3.712.0
         version: 3.1106.0
-      '@bg-eraser/broker-catalog':
+      '@unlistd/broker-catalog':
         specifier: workspace:*
         version: link:../broker-catalog
-      '@bg-eraser/db':
+      '@unlistd/db':
         specifier: workspace:*
         version: link:../db
-      '@bg-eraser/shared':
+      '@unlistd/shared':
         specifier: workspace:*
         version: link:../shared
       playwright:

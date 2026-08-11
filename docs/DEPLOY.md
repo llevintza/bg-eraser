@@ -1,4 +1,4 @@
-# Deploy BG Eraser to AWS
+# Deploy Unlistd to AWS
 
 This guide deploys the CDK stacks in `infra/` to a personal AWS account (`us-east-1` by default).
 
@@ -8,27 +8,29 @@ For product context, maturity, and what is *not* claimed yet, read [PRODUCT_ASSE
 
 - Node 20+, pnpm 9+
 - AWS CLI configured (`aws sts get-caller-identity` works)
-- AWS CDK CLI (`pnpm --filter @bg-eraser/infra exec cdk --version` or global `npm i -g aws-cdk`)
+- AWS CDK CLI (`pnpm --filter @unlistd/infra exec cdk --version` or global `npm i -g aws-cdk`)
 - A domain you control for SES (recommended) and optional Route53 / ACM for HTTPS
 
 ## Stacks
 
 | Stack | Resources |
 |-------|-----------|
-| `BgEraserNetwork` | VPC (public / private / isolated) |
-| `BgEraserData` | Aurora Postgres Serverless v2, evidence S3 bucket, secrets |
-| `BgEraserMail` | Inbound mail S3 bucket; SES identity + receipt rules when `domainName` is set |
-| `BgEraserWorkers` | SQS queues, email/recurrence/inbound Lambdas, Fargate Playwright task + dispatcher |
-| `BgEraserApp` | ALB + Fargate Next.js service |
+| `UnlistdNetwork` | VPC (public / private / isolated) |
+| `UnlistdData` | Aurora Postgres Serverless v2, evidence S3 bucket, secrets |
+| `UnlistdMail` | Inbound mail S3 bucket; SES identity + receipt rules when `domainName` is set |
+| `UnlistdWorkers` | SQS queues, email/recurrence/inbound Lambdas, Fargate Playwright task + dispatcher |
+| `UnlistdApp` | ALB + Fargate Next.js service |
+
+> **Renamed from BG Eraser.** Stacks were previously `BgEraser*`. CloudFormation identifies stacks by name, so a `cdk deploy --all` after the rename creates a **new** set of stacks rather than updating the old ones. If you deployed under the old names, either keep using them (override the ids in `infra/bin/app.ts`) or migrate deliberately: snapshot the Aurora cluster, deploy the `Unlistd*` stacks, restore data, then destroy the `BgEraser*` stacks. The Aurora `databaseName` and the app secret name (`unlistd/app`) changed too — both force resource replacement.
 
 ## Bootstrap and deploy
 
 ```bash
 pnpm install
-pnpm --filter @bg-eraser/shared build
-pnpm --filter @bg-eraser/broker-catalog build
-pnpm --filter @bg-eraser/db build
-pnpm --filter @bg-eraser/workers build
+pnpm --filter @unlistd/shared build
+pnpm --filter @unlistd/broker-catalog build
+pnpm --filter @unlistd/db build
+pnpm --filter @unlistd/workers build
 
 cd infra
 pnpm exec cdk bootstrap
@@ -39,10 +41,10 @@ Omit `-c domainName=...` for a first synth/deploy that skips SES domain wiring; 
 
 ## Post-deploy configuration
 
-1. **Database URL** — Build a Postgres URL from the `BgEraserData` secret (host from Aurora writer endpoint, credentials from Secrets Manager). Run migrations from a host that can reach the VPC (bastion, ECS one-off, or temporary public access for bootstrap only):
+1. **Database URL** — Build a Postgres URL from the `UnlistdData` secret (host from Aurora writer endpoint, credentials from Secrets Manager). Run migrations from a host that can reach the VPC (bastion, ECS one-off, or temporary public access for bootstrap only):
 
    ```bash
-   DATABASE_URL="postgresql://..." pnpm --filter @bg-eraser/db exec prisma migrate deploy
+   DATABASE_URL="postgresql://..." pnpm --filter @unlistd/db exec prisma migrate deploy
    ```
 
 2. **App secrets** — In Secrets Manager / task environment set:

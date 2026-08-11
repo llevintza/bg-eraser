@@ -1,12 +1,12 @@
-# BG Eraser
+# Unlistd
 
-**Background check & PII eraser** — an open-source, self-hosted toolkit that helps a household submit and track data-broker / people-search removal requests in your own AWS account.
+**Get unlisted from data brokers & people-search sites** — an open-source, self-hosted toolkit that helps a household submit and track data-broker / people-search removal requests in your own AWS account.
 
 > Early MVP. The monorepo includes a working local app, broker catalog, workers, and AWS CDK stacks. Live broker coverage and measured success rates are **not** claimed yet — see the living docs.
 
 ## Why this exists
 
-Commercial removal services are convenient but opaque. BG Eraser keeps profiles, keys, and audit trails under your control, with automation where it is reliable and an explicit **needs manual** path where sites fight bots.
+Commercial removal services are convenient but opaque. Unlistd keeps profiles, keys, and audit trails under your control, with automation where it is reliable and an explicit **needs manual** path where sites fight bots.
 
 ## Documentation (living)
 
@@ -62,13 +62,13 @@ cp .env.example .env
 docker compose up -d
 
 pnpm db:generate
-pnpm --filter @bg-eraser/db exec prisma migrate deploy
-pnpm --filter @bg-eraser/shared build
-pnpm --filter @bg-eraser/broker-catalog build
-pnpm --filter @bg-eraser/db build
-pnpm --filter @bg-eraser/jobs build
-pnpm --filter @bg-eraser/workers build
-pnpm --filter @bg-eraser/web dev
+pnpm --filter @unlistd/db exec prisma migrate deploy
+pnpm --filter @unlistd/shared build
+pnpm --filter @unlistd/broker-catalog build
+pnpm --filter @unlistd/db build
+pnpm --filter @unlistd/jobs build
+pnpm --filter @unlistd/workers build
+pnpm --filter @unlistd/web dev
 ```
 
 With `MOCK_WORKERS=true`, removal jobs are marked submitted inline (no SES/Playwright) and magic links print to the server log. The UI path is for development — do not treat mock statuses as broker confirmation.
@@ -80,3 +80,9 @@ This software is **not legal advice**. You are responsible for authority to requ
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Trademark
+
+**Unlistd** is the product name and trademark of the Unlistd project maintainers. The MIT license covers the source code; it does **not** grant permission to use the Unlistd name or logo.
+
+You may state that your project is built on or compatible with Unlistd. You may not use the name in a way that implies endorsement, or as the name of a fork or hosted service, without written permission.
