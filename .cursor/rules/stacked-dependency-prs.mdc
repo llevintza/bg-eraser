@@ -5,12 +5,13 @@ alwaysApply: true
 
 # Stacked dependency PRs
 
-When working on Dependabot PRs, lockfiles, or major dependency bumps:
+When working on Dependabot PRs, lockfiles, or dependency bumps of any size, read
+and follow the canonical, agent-agnostic skill before acting:
 
-1. Follow the **canonical** skill [`skills/stacked-dependency-prs/SKILL.md`](../../skills/stacked-dependency-prs/SKILL.md) (agent-agnostic).
-2. Do **not** leave multiple dependency PRs all targeting `main`.
-3. Deliver related upgrades as a **linear stack** with `gh stack` (bottom = safest layer).
-4. Refresh the lockfile on **each** stack layer after rebase.
-5. Merge bottom-up only when CI is green.
+[`skills/stacked-dependency-prs/SKILL.md`](../../skills/stacked-dependency-prs/SKILL.md)
 
-Also see root `AGENTS.md`.
+All rules live in that file. This stub deliberately restates none of them, so it
+cannot drift out of sync with the canonical copy — read it rather than assuming
+what it says.
+
+Project entrypoint: root [`AGENTS.md`](../../AGENTS.md).

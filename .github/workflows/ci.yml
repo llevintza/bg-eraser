@@ -4,7 +4,14 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    # `stack/**` is required: stacked dependency PRs target the layer below them,
+    # not `main`. Without it this workflow never runs on any layer above the
+    # bottom one, so the required `build` check is simply absent (not red) and
+    # "green CI on each layer" is unverifiable. See
+    # skills/stacked-dependency-prs/SKILL.md.
+    branches:
+      - main
+      - "stack/**"
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}

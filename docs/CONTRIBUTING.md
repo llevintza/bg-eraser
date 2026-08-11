@@ -25,7 +25,9 @@ Exceptions: Dependabot PRs (minor/patch groups); mechanical docs/chore fixes may
 
 ### Stacked dependency PRs
 
-For multi-package major upgrades, use GitHub stacked PRs (`gh stack`) so layers rebase automatically after each merge. Agents (any tool): follow [`skills/stacked-dependency-prs/SKILL.md`](../skills/stacked-dependency-prs/SKILL.md) and [AGENTS.md](../AGENTS.md). Do not merge parallel Dependabot majors that all target `main`.
+For multi-package major upgrades, use GitHub stacked PRs (`gh stack`). Merge one layer at a time with `gh stack merge <pr-number>`, then run `gh stack rebase && gh stack push` — layers do **not** rebase themselves after a merge. Agents (any tool): follow [`skills/stacked-dependency-prs/SKILL.md`](../skills/stacked-dependency-prs/SKILL.md) and [AGENTS.md](../AGENTS.md). Do not merge parallel dependency majors that all target `main`.
+
+Dependabot never opens major PRs (`.github/dependabot.yml` ignores `semver-major` repo-wide). Available majors are reported weekly into a `dependency-majors` tracking issue by [`.github/workflows/dependency-majors.yml`](../.github/workflows/dependency-majors.yml).
 
 ## Development setup
 
@@ -49,6 +51,8 @@ pnpm build
 | Broker YAML shape | `docs/ADDING_BROKERS.md` + catalog tests |
 | Security posture | `SECURITY.md` and planned `docs/THREAT_MODEL.md` |
 | Agent / contributor policy | `AGENTS.md` and this file |
+| Dependency / stacked-PR procedure | `skills/stacked-dependency-prs/SKILL.md` (canonical), then `AGENTS.md` and this file |
+| Dependabot grouping or ignore rules | `.github/dependabot.yml`, plus the Dependabot claims in `AGENTS.md`, this file, and `docs/ROADMAP.md` |
 
 ## Adding a broker
 

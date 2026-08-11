@@ -22,6 +22,10 @@ credentials.json
 .vscode/
 *.swp
 
+# Agent harnesses — per-user local state only.
+# The tracked agent files (.claude/skills/, .cursor/) must stay committed.
+.claude/settings.local.json
+
 # Test / coverage
 coverage/
 playwright-report/

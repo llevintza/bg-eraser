@@ -1,33 +1,34 @@
 version: 2
 updates:
-  # Prefer green minor/patch groups against main.
-  # High-impact majors (Next, Prisma, TypeScript, etc.) are intentional
-  # stacked PRs via `gh stack` — see AGENTS.md — not parallel Dependabot PRs.
+  # Policy: Dependabot only ever proposes grouped MINOR/PATCH updates against main.
+  # Majors are never auto-proposed — they land as intentional stacked PRs via
+  # `gh stack` (see skills/stacked-dependency-prs/SKILL.md). Majors stay visible
+  # via .github/workflows/dependency-majors.yml, which opens a weekly tracking issue.
   - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
-    rebase-strategy: disabled
+    # Must stay `auto`. `main` has required_status_checks.strict = true, so a PR
+    # that falls behind cannot merge until its branch is updated; with rebasing
+    # disabled Dependabot would never refresh it and every open PR would rot
+    # behind the first merge — the manual-rebase loop this policy exists to avoid.
+    rebase-strategy: auto
     ignore:
-      - dependency-name: "next"
+      # Suppress ALL majors, not a hand-maintained package list. A per-package
+      # list leaves every unlisted package (playwright, yaml, turbo, @types/*, …)
+      # opening its own ungrouped major PR against main, which is exactly the
+      # parallel-lockfile-PR pattern the stacked-PR policy forbids.
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
-      - dependency-name: "react"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react-dom"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "prisma"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@prisma/client"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "zod"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "nodemailer"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "next-auth"
-        update-types: ["version-update:semver-major"]
+      # Pre-1.0 packages ship breaking changes in MINOR releases (0.24 -> 0.25),
+      # which Dependabot classifies as semver-minor, so the rule above never
+      # matches them. Pin these to patch-only so a breaking 0.x bump cannot
+      # arrive through the "grouped minor/patch needs no issue" exception.
+      - dependency-name: "esbuild"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "source-map-support"
+        update-types: ["version-update:semver-minor"]
     groups:
       aws-sdk:
         patterns:
@@ -67,8 +68,25 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      # Catch-all for remaining production deps. The exclusions are load-bearing:
+      # without them this group also matches every package above, and correct
+      # routing would depend on group declaration order rather than being explicit.
       production-minor-patch:
         dependency-type: "production"
+        exclude-patterns:
+          - "@aws-sdk/*"
+          - "@types/*"
+          - "esbuild"
+          - "turbo"
+          - "tsx"
+          - "typescript"
+          - "next"
+          - "react"
+          - "react-dom"
+          - "next-auth"
+          - "@auth/*"
+          - "prisma"
+          - "@prisma/client"
         update-types:
           - "minor"
           - "patch"
@@ -78,7 +96,7 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
-    rebase-strategy: disabled
+    rebase-strategy: auto
     groups:
       github-actions:
         patterns:
