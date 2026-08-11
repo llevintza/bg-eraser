@@ -80,7 +80,7 @@ Set `needsManual: true` and leave `formSteps: []`. The UI will list the broker w
 ## Validate
 
 ```bash
-pnpm --filter @bg-eraser/broker-catalog test
+pnpm --filter @unlistd/broker-catalog test
 ```
 
 Do not commit real personal data or credentials in catalog files.

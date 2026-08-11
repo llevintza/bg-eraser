@@ -29,7 +29,7 @@ export default async function HomePage() {
       </header>
 
       <section className="hero">
-        <h1>BG Eraser</h1>
+        <h1>Unlistd</h1>
         <p>
           Self-hosted removal requests for people-search sites and data brokers. Run it in your own
           AWS account, manage family profiles, and automate email plus form opt-outs.

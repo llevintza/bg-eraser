@@ -1,9 +1,9 @@
 ---
-description: BG Eraser project rules — load AGENTS.md
+description: Unlistd project rules — load AGENTS.md
 alwaysApply: true
 ---
 
-# BG Eraser
+# Unlistd
 
 Follow the canonical, tool-agnostic instructions in [`AGENTS.md`](../../AGENTS.md).
 

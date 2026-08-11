@@ -1,7 +1,7 @@
 import NextAuth from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import Nodemailer from "next-auth/providers/nodemailer";
-import { prisma } from "@bg-eraser/db";
+import { prisma } from "@unlistd/db";
 
 function allowedEmails(): Set<string> {
   const raw = process.env.AUTH_ALLOWED_EMAILS ?? "";

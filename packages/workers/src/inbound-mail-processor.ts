@@ -1,5 +1,5 @@
 import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import { addRemovalEvent, prisma, updateRemovalStatus } from "@bg-eraser/db";
+import { addRemovalEvent, prisma, updateRemovalStatus } from "@unlistd/db";
 
 const s3 = new S3Client({ region: process.env.AWS_REGION ?? "us-east-1" });
 

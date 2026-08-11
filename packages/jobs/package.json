@@ -1,5 +1,5 @@
 {
-  "name": "@bg-eraser/jobs",
+  "name": "@unlistd/jobs",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-sqs": "^3.712.0",
-    "@bg-eraser/shared": "workspace:*"
+    "@unlistd/shared": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",

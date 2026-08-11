@@ -7,7 +7,7 @@ This document is the candid baseline. Update it when a roadmap phase completes o
 
 ## Executive summary
 
-BG Eraser already has an **end-to-end skeleton**: encrypted profiles, dashboard, broker catalog, email/form worker codepaths, recurrence + inbound mail handlers, and AWS CDK stacks.
+Unlistd already has an **end-to-end skeleton**: encrypted profiles, dashboard, broker catalog, email/form worker codepaths, recurrence + inbound mail handlers, and AWS CDK stacks.
 
 It is **not** yet a battle-tested Incogni replacement. Most “full product” paths are implemented as code and local/mock flows; live broker success, production AWS hardening, and measured coverage are still ahead.
 
@@ -67,6 +67,7 @@ Record results as a short note under **Assessment history** below.
 | Date | Note |
 |------|------|
 | 2026-08-10 | Initial assessment at public-repo creation. Phase 0 scaffold complete; live evaluation pending. |
-| 2026-08-10 | Published https://github.com/llevintza/bg-eraser (public). CI workflow enablement blocked on GitHub OAuth `workflow` scope; workflow text lives in `docs/examples/github-ci.yml`. |
+| 2026-08-10 | Published https://github.com/llevintza/unlistd (public). CI workflow enablement blocked on GitHub OAuth `workflow` scope; workflow text lives in `docs/examples/github-ci.yml`. |
 | 2026-08-10 | Restored `.github/workflows/ci.yml`, grouped Dependabot, added `AGENTS.md`. Await first green Actions run to close Phase 0 E0.2. |
 | 2026-08-10 | Phase 0 complete: CI green on `main`, required status check `build`, agent docs live. |
+| 2026-08-10 | Renamed product and repository from BG Eraser to **Unlistd** (product name + trademark). Workspace scope is now `@unlistd/*`; CDK stacks are `Unlistd*`; local Postgres role/database is `unlistd`. The PII key-derivation salt is intentionally unchanged — see `packages/shared/src/crypto.ts`. |

@@ -1,11 +1,11 @@
 import { SQSClient, SendMessageCommand } from "@aws-sdk/client-sqs";
-import { getBroker } from "@bg-eraser/broker-catalog";
+import { getBroker } from "@unlistd/broker-catalog";
 import {
   addRemovalEvent,
   findDueForRecurrence,
   updateRemovalStatus,
-} from "@bg-eraser/db";
-import type { EmailRemovalJob, FormRemovalJob } from "@bg-eraser/shared";
+} from "@unlistd/db";
+import type { EmailRemovalJob, FormRemovalJob } from "@unlistd/shared";
 import { isMockMode, requireEnv } from "./env.js";
 
 const sqs = new SQSClient({ region: process.env.AWS_REGION ?? "us-east-1" });
