@@ -18,7 +18,7 @@
     "test": "node -e \"console.log('jobs: ok')\""
   },
   "dependencies": {
-    "@aws-sdk/client-sqs": "^3.712.0",
+    "@aws-sdk/client-sqs": "^3.1111.0",
     "@unlistd/shared": "workspace:*"
   },
   "devDependencies": {
